@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Inventory - RuralCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CONSISTENT HEADER --- */
+        .rural-navbar {
+            background-color: #0e6f4d;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 600;
+        }
+
+        /* --- FORM STYLING --- */
+                body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            /* This matches your Dashboard, Register, and Inventory screenshots */
+            background-image: url('https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1920&q=80'); 
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat;
+            background-attachment: fixed; 
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .save-btn {
+            background-color: #0e6f4d;
+            color: white;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="rural-navbar">
+        <div style="font-size: 20px; font-weight: bold;"><i class="fas fa-plus-square"></i> RuralCare System</div>
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/inventory">Back to Inventory</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 style="color: #0e6f4d;"><i class="fas fa-edit"></i> Edit Medical Supply</h2>
+        <form method="POST">
+            <label>Medicine Name</label>
+            <input type="text" name="medicine_name" value="{{ item['medicine_name'] }}" required>
+            
+            <label>Quantity</label>
+            <input type="number" name="quantity" value="{{ item['quantity'] }}" required>
+            
+            <label>Expiry Date</label>
+            <input type="date" name="expiry_date" value="{{ item['expiry_date'] }}" required>
+            
+            <button type="submit" class="save-btn">Update Inventory</button>
+        </form>
+    </div>
+
+</body>
+</html>

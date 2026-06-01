@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Appointments Schedule - RuralCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Container and Header Flexbox */
+        .table-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 30px;
+        }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .header-row h2 {
+            margin: 0;
+            color: #000;
+            border: none;
+            font-size: 1.5em;
+        }
+
+        .btn-new-appt {
+            background-color: #38a169; /* Soft green matching your image */
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-new-appt:hover {
+            background-color: #2f855a;
+        }
+
+        /* Modern Table Styling */
+        .appointments-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            font-size: 0.95em;
+        }
+
+        .appointments-table th {
+            background-color: #2b8a5e; /* Matches the green header in your screenshot */
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .appointments-table td {
+            padding: 15px;
+            border-bottom: 1px solid #1d4274;
+            color: #333;
+        }
+
+        .appointments-table tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* Status and Action Buttons */
+        .status-scheduled {
+            color: #2563eb; /* Blue text for Scheduled */
+            font-weight: 600;
+        }
+
+        .btn-cancel {
+            background-color: #f87171;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background-color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <nav class="rural-navbar">
+        <div class="nav-brand">
+            <i class="fas fa-hospital-alt"></i> RuralCare System
+        </div>
+        
+        <div class="nav-links">
+            <a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="/add_patient"><i class="fas fa-user-plus"></i> Add Patient</a>
+            <a href="/view_patients"><i class="fas fa-folder"></i> Patient Records</a>
+            <a href="/appointments"><i class="fas fa-calendar-check"></i> Appointments</a>
+            <a href="/inventory"><i class="fas fa-pills"></i> Pharmacy Inventory</a>
+            <a href="/search"><i class="fas fa-search"></i> Search</a>
+        </div>
+
+        <a href="/logout" class="nav-links logout-link">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </nav>
+    <div class="container table-container">
+        <div class="header-row">
+            <h2>Clinic Appointments Schedule</h2>
+            <a href="/book_appointment" class="btn-new-appt">+ Book New Appointment</a>
+        </div>
+
+        <table class="appointments-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Patient Name</th>
+                    <th>Doctor</th> 
+                    <th>Reason/Symptoms</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appt in appointments %}
+                <tr>
+                    <td><strong>{{ appt.appointment_date }}</strong></td>
+                    <td>{{ appt.appointment_time }}</td>
+                    <td>{{ appt.patient_name }}</td>
+                    
+                    <td><i class="fas fa-user-md" style="color: #0f766e; margin-right: 5px;"></i> {{ appt.doctor_name }}</td>
+                    
+                    <td>{{ appt.reason }}</td>
+                    <td class="status-scheduled">Scheduled</td>
+                    <td>
+                        <form action="/cancel_appointment/{{ appt.id }}" method="POST" style="margin: 0;">
+                            <button type="submit" class="btn-cancel">Cancel</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 20px;">No appointments scheduled currently.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

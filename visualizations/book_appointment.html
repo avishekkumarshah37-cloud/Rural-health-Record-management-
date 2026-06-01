@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Appointment - RuralCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Form Specific Styling */
+        .form-container {
+            max-width: 700px; /* Keeps the form from getting too wide */
+            margin: 40px auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #064e3b;
+            font-size: 0.95em;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #0f766e;
+            box-shadow: 0 0 8px rgba(15, 118, 110, 0.3);
+        }
+
+        /* Styling specifically for the dropdown */
+        select.form-control {
+            cursor: pointer;
+            appearance: auto;
+        }
+
+        .btn-submit {
+            background: linear-gradient(90deg, #10b981, #059669); /* Modern green gradient */
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(16, 185, 129, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <nav class="rural-navbar">
+        <div class="nav-brand">
+            <i class="fas fa-hospital-alt"></i> RuralCare System
+        </div>
+        
+        <div class="nav-links">
+            <a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="/add_patient"><i class="fas fa-user-plus"></i> Add Patient</a>
+            <a href="/view_patients"><i class="fas fa-folder"></i> Patient Records</a>
+            <a href="/appointments"><i class="fas fa-calendar-check"></i> Appointments</a>
+            <a href="/inventory"><i class="fas fa-pills"></i> Pharmacy Inventory</a>
+            <a href="/search"><i class="fas fa-search"></i> Search</a>
+        </div>
+
+        <a href="/logout" class="nav-links logout-link">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </nav>
+    <div class="container form-container">
+        <h1><i class="fas fa-calendar-plus"></i> Book a Patient Appointment</h1>
+        
+        <form action="/book_appointment" method="POST">
+            
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Patient Name</label>
+                <input type="text" name="patient_name" class="form-control" placeholder="Enter patient name..." required>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-user-md"></i> Assign to Doctor</label>
+                <select name="doctor_name" class="form-control" required>
+                    <option value="" disabled selected>-- Select a Doctor --</option>
+                    <option value="Dr. Smith (General Physician)">Dr. Smith (General Physician)</option>
+                    <option value="Dr. Sharma (Pediatrics)">Dr. Sharma (Pediatrics)</option>
+                    <option value="Dr. Jones (Cardiology)">Dr. Jones (Cardiology)</option>
+                    <option value="Dr. Patel (Orthopedics)">Dr. Patel (Orthopedics)</option>
+                    <option value="Dr. Lee (Neurology)">Dr. Lee (Neurology)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-calendar-alt"></i> Date of Appointment</label>
+                <input type="date" name="appointment_date" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-clock"></i> Time of Appointment</label>
+                <input type="time" name="appointment_time" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-stethoscope"></i> Reason for Visit</label>
+                <input type="text" name="reason" class="form-control" placeholder="E.g., Checkup, Fever, Follow-up..." required>
+            </div>
+
+            <button type="submit" class="btn-submit"><i class="fas fa-check-circle"></i> Schedule Appointment</button>
+        </form>
+    </div>
+</body>
+</html>

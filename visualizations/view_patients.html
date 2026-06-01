@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Records - RuralCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- FIXED MASTER HEADER STYLING --- */
+        .rural-navbar {
+            background-color: #0e6f4d; 
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+
+        .nav-brand {
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logout-btn {
+            color: #ff8a8a !important;
+            font-weight: bold;
+        }
+
+        /* --- PAGE CONTENT STYLING --- */
+        body {
+                font-family: 'Poppins', sans-serif;
+                margin: 0;
+                padding: 0;
+                /* This matches your Dashboard, Register, and Inventory screenshots */
+                background-image: url('https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1920&q=80'); 
+                background-size: cover; 
+                background-position: center; 
+                background-repeat: no-repeat;
+                background-attachment: fixed; 
+            }
+
+        .container {
+            padding: 30px;
+            max-width: 1200px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* --- TABLE & BUTTON STYLING --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+        }
+
+        th {
+            background-color: #0e6f4d;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .action-btn { 
+            padding: 6px 12px; 
+            margin: 2px; 
+            font-size: 0.85em; 
+            text-decoration: none; 
+            border-radius: 4px; 
+            display: inline-block;
+            font-weight: 600;
+            border: none;
+        }
+
+        .edit-btn { background-color: #f6ad55; color: white; }
+        .edit-btn:hover { background-color: #dd6b20; }
+
+        .delete-btn { background-color: #f56565; color: white; }
+        .delete-btn:hover { background-color: #c53030; }
+
+        .print-btn { 
+            background-color: #4a5568; 
+            color: white; 
+            padding: 10px 15px; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            border: none;
+            font-weight: bold;
+        }
+
+        @media print {
+            .rural-navbar, .action-btn, .print-btn, .hide-on-print { display: none !important; }
+            .container { box-shadow: none !important; margin: 0 !important; width: 100% !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="rural-navbar">
+        <div class="nav-brand">
+            <i class="fas fa-hospital-alt"></i> RuralCare System
+        </div>
+        
+        <div class="nav-links">
+            <a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="/add_patient"><i class="fas fa-user-plus"></i> Add Patient</a>
+            <a href="/view_patients"><i class="fas fa-folder"></i> Patient Records</a>
+            <a href="/appointments"><i class="fas fa-calendar-check"></i> Appointments</a>
+            <a href="/inventory"><i class="fas fa-pills"></i> Pharmacy Inventory</a>
+            <a href="/search"><i class="fas fa-search"></i> Search</a>
+        </div>
+
+        <a href="/logout" class="nav-links logout-link">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </nav>
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2 style="color: #064e3b;"><i class="fas fa-clipboard-list"></i> All Patient Records</h2>
+            <button onclick="window.print()" class="print-btn"><i class="fas fa-print"></i> Save as PDF</button>
+        </div>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}<p style="color: #2f855a; font-weight: bold; background: #f0fff4; padding: 10px; border-radius: 5px; border: 1px solid #c6f6d5;">{{ messages[0] }}</p>{% endif %}
+        {% endwith %}
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Contact</th>
+                    <th>Symptoms</th>
+                    <th>Date</th>
+                    <th class="hide-on-print">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for patient in patients %}
+                <tr>
+                    <td>{{ patient['id'] }}</td>
+                    <td>{{ patient['name'] }}</td>
+                    <td>{{ patient['age'] }}</td>
+                    <td>{{ patient['gender'] }}</td>
+                    <td>{{ patient['contact'] }}</td>
+                    <td>{{ patient['symptoms'] }}</td>
+                    <td>{{ patient['date_recorded'][:10] }}</td>
+                    <td class="hide-on-print">
+                        <a href="/edit_patient/{{ patient['id'] }}" class="action-btn edit-btn">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        <a href="/delete_patient/{{ patient['id'] }}" class="action-btn delete-btn" onclick="return confirm('Delete this record permanently?');">
+                            <i class="fas fa-trash"></i> Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

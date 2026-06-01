@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rural Healthcare Record Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register("{{ url_for('static', filename='sw.js') }}");
+        }
+    </script>
+</head>
+<body>
+    <div class="container" style="text-align: center; margin-top: 100px;">
+        <h1>Welcome to Rural HealthNet</h1>
+        <p>A simple, resilient record management system for rural clinics.</p>
+        <a href="/login" class="btn">Login to System</a>
+    </div>
+</body>
+</html>

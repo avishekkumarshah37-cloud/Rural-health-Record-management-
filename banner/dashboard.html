@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Rural Health</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Base Styling & Background */
+            body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            /* This matches your Search page screenshot */
+            background-image: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1920&q=80'); 
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat;
+            background-attachment: fixed; 
+        }
+
+        /* Modern Navigation Bar - UPDATED TO MATCH YOUR EXACT COLOR & LAYOUT */
+        nav {
+            background-color: #0e6f4d; /* Exact dark green from your image */
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .nav-brand {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: #6ee7b7;
+            transform: translateY(-2px);
+        }
+
+        .nav-menu .logout-link {
+            color: #ff8a8a !important; /* Coral/Red color for logout */
+            margin-left: 15px;
+        }
+
+        /* Glassmorphism Main Container */
+      /* Glassmorphism Main Container */
+        .container {
+            padding: 40px;
+            max-width: 1000px;
+            margin: 50px auto;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        h1 {
+                    color: #064e3b;
+                    border-bottom: 2px solid #cbd5e1;
+                    padding-bottom: 10px;
+                    margin-top: 0;
+                    margin-bottom: 30px;
+                }
+        /* Dashboard Cards Styling */
+        .stats-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            flex: 1;
+            padding: 30px 20px;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px); /* Lifts up on hover */
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        
+        .bg-blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .bg-red { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+
+        .stat-card h3 { margin: 0; font-size: 1.2em; font-weight: 600; opacity: 0.9;}
+        
+        /* Styled View All Button */
+        .view-all-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .view-all-btn:hover { background: rgba(255, 255, 255, 0.4); }
+
+        /* Modern Alert Table */
+        .alert-table-wrapper {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .alert-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #333;
+            font-size: 0.95em;
+        }
+        .alert-table th {
+            background-color: #fee2e2;
+            color: #b91c1c;
+            padding: 12px;
+            text-align: left;
+        }
+        .alert-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #898d96;
+        }
+        .alert-table tr:last-child td { border-bottom: none; }
+    </style>
+</head>
+<body>
+        <nav class="rural-navbar">
+        <div class="nav-brand">
+            <i class="fas fa-hospital-alt"></i> RuralCare System
+        </div>
+        
+        <div class="nav-links">
+            <a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="/add_patient"><i class="fas fa-user-plus"></i> Add Patient</a>
+            <a href="/view_patients"><i class="fas fa-folder"></i> Patient Records</a>
+            <a href="/appointments"><i class="fas fa-calendar-check"></i> Appointments</a>
+            <a href="/inventory"><i class="fas fa-pills"></i> Pharmacy Inventory</a>
+            <a href="/search"><i class="fas fa-search"></i> Search</a>
+        </div>
+
+        <a href="/logout" class="nav-links logout-link">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </nav>
+
+    <div class="container">
+        <h1><i class="fas fa-user-md"></i> Welcome, Clinic Staff</h1>
+        
+        <div class="stats-container">
+            <div class="stat-card bg-blue">
+                <h3><i class="fas fa-users"></i> Total Patients Registered</h3>
+                <h1 style="font-size: 4em; margin: 15px 0; color: white; border: none; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">{{ total_patients }}</h1>
+                <a href="/view_patients" class="view-all-btn">View All Records <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="stat-card bg-red">
+                <h3><i class="fas fa-exclamation-triangle"></i> Low Stock Alerts</h3>
+                
+                {% if low_stock %}
+                    <p style="margin-top: 15px; font-weight: 300;"><strong>Warning:</strong> The following items need restocking!</p>
+                    <div class="alert-table-wrapper">
+                        <table class="alert-table">
+                            <tr>
+                                <th>Medicine Name</th>
+                                <th>Quantity Left</th>
+                            </tr>
+                            {% for item in low_stock %}
+                            <tr>
+                                <td><i class="fas fa-capsules" style="color: #6b7280; margin-right: 8px;"></i> {{ item['medicine_name'] }}</td>
+                                <td style="color: #dc2626; font-weight: bold;">{{ item['quantity'] }}</td>
+                            </tr>
+                            {% endfor %}
+                        </table>
+                    </div>
+                {% else %}
+                    <h1 style="font-size: 3.5em; margin: 25px 0; color: white; border: none; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">All OK</h1>
+                    <p style="font-weight: 300;">No medicines are currently running low.</p>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
